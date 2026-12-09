@@ -92,13 +92,6 @@ representações de comportamentos
 - parametros S
 - equações de malhas
 
-## Onde rodar modelos
-
-**Laptops dos meus irmãos**
-
-**Server IT**
-
-
 ### Groq
 
 | model id                     | reasoning | prompt caching | struct output | Local & Remote Tool Use | Parallel Tool Use | JSON Mode | Built-In Tools |
@@ -150,5 +143,71 @@ Chat template
 
 ##
 
-- LLM cru
-- LLM 
+PESQUISAR minuciosamente qual a diferença entre se o avaliador for baseado no ngspice vs for baseado no scikit-rf vs se for baseado no openEMS
+
+### Problemas
+
+Ver com os orientadores
+
+### Avaliar
+
+Para avaliar as redes estou a pensar usar o scikit-rf em vez de usar um avaliador próprio
+Apesar de se usasse um avaliador proprio fosse mais rápido em termos de simulação tem várias limitações:
+- Infinitos exatos: Circuitos abertos, curto-circuitos, ramos ressonantes ideais exatamente na ressonância ou f=0 dão nan em ABCD
+- Converter S2P para ABCD divide por S21: Impossivel com S21=0 e instável com S21 muito pequeno
+- ABCD só existe para 2 portas
+- Cascata só serve para escadas: para topologias arbitrárias exigiria escrever análise nodal ou álgebra de matrizes
+- Impedâncias de referência: 
+- Desenvolvimento e validação: iria perder tempo a desenvolver e a testar o avaliador contra bibliotecas de referencia (como scikit-rf)
+
+Usar Pydantic para validar o JSON devolvido pelo LLM, podendo também ser uma ferramenta a dar ao LLM
+
+### Otimizadores
+
+pymoo, Optuna, cma, SciPy; SA e SRFT à mão
+
+###
+
+llama.cpp como motor do LLM local
+
+Sem framework de agentes. Faz-se o próprio ciclo, cliente direto com um adaptador fino
+Isto porque frameworks são complexos e iria envolver ter que perceber tudo e garantir que nenhuma alteração automática não reconhecida seria efetuada sem se saber
+
+As tools podem ser em MCP apesar de não ser necessário
+
+### Modelos LLM
+
+Apenas modelos open-weight
+
+[qwen3.8:27b](https://huggingface.co/Qwen/Qwen3.8-27B)
+[gpt-oss:20b](https://huggingface.co/openai/gpt-oss-20b)
+
+### Como LLM devolve rede
+
+para redes em escada:
+```json
+{
+  "elementos": [
+    {"posicao": "serie",    "tipo": "L", "valor_nH": 3.9},
+    {"posicao": "paralelo", "tipo": "C", "valor_pF": 1.2},
+    {"posicao": "serie",    "tipo": "L", "valor_nH": 2.2}
+  ]
+}
+```
+para redes generalizada > netlist:
+```json
+{
+  "portas": {"entrada": "in", "saida": "out"},
+  "componentes": [
+    {"nome": "L1", "tipo": "L", "valor_nH": 3.9, "nos": ["in", "n1"]},
+    {"nome": "C1", "tipo": "C", "valor_pF": 1.2, "nos": ["n1", "gnd"]},
+    {"nome": "L2", "tipo": "L", "valor_nH": 2.2, "nos": ["n1", "out"]},
+    {"nome": "Cb", "tipo": "C", "valor_pF": 0.5, "nos": ["in", "out"]}
+  ]
+}
+```
+
+
+
+
+###

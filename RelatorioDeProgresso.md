@@ -1,5 +1,18 @@
 # Relatório de Progresso
 
+## Semana 2026/12/06
+
+Reunião com os orientadores:
+- analisar o raciocionio das respostas dos testes ao LLM
+
+## Semana 2026/11/30
+
+Tratar de conta e VPN do IT
+
+## Semana 2026/11/23
+
+Reunião com os orientadores:
+- descutiu-se a metodologia
 
 ## Semana 2026/11/16
 

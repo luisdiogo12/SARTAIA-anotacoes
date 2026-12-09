@@ -64,6 +64,8 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
       default: true
+  features:
+    - content.code.annotate
 
 markdown_extensions:
   - admonition
