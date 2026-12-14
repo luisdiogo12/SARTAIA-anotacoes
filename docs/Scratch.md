@@ -179,8 +179,19 @@ As tools podem ser em MCP apesar de não ser necessário
 
 Apenas modelos open-weight
 
-[qwen3.8:27b](https://huggingface.co/Qwen/Qwen3.8-27B)
-[gpt-oss:20b](https://huggingface.co/openai/gpt-oss-20b)
+[gpt-oss-20b][gpt-oss-20b]
+- reasoning levels: low, medium, high ; podem ser ajustados no system propmt
+- tem tooluse
+- devem ser usados com harmony format 
+
+[qwen3.8-27b][qwen3.8-27b]
+
+[qwen4-35b-a3b][qwen4-35b-a3b]
+
+
+[gpt-oss-20b]: https://huggingface.co/ggml-org/gpt-oss-20b-GGUF
+[qwen4-35b-a3b]: https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF
+[qwen3.8-27b]: https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF
 
 ### Como LLM devolve rede
 

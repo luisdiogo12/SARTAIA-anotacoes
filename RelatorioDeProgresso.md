@@ -1,6 +1,18 @@
 # Relatório de Progresso
 
-## Semana 2026/12/06
+## Semana 2026/12/14
+
+Reunião com os orientadores:
+- ver formas de visualizar o raciocinio das respostas
+- focar apenas em problemas com uma unica frequência
+
+## Semana 2026/12/07
+
+**Feito**
+- analisar alguns dos problemas do test1 que falharam
+- pesquisar motores de inferencia e modelos LLM
+- instalar llama.cpp no servidor e experimentar alguns modelos
+- desenvolver um agente simples com acesso a algumas ferramentas e testar
 
 Reunião com os orientadores:
 - analisar o raciocionio das respostas dos testes ao LLM
